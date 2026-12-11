@@ -3,12 +3,12 @@
     <section class="flex items-start justify-items-start gap-2.5 flex-wrap m-3.5 item-center-md">
         <el-card>
             <template #header>大脑灵</template>
-            <img style="width: 200px;" src="./../assets/大脑灵.png">
+            <img style="width: 200px;" src="./../assets/大脑灵.png" width="200" height="132" loading="lazy" decoding="async">
             <template #footer><el-button @click="dialogInfo.name='大脑灵';dialogInfo.desc='主治脑子不好';dialog=true" type="primary" link>查看详情</el-button></template>
         </el-card>
         <el-card>
             <template #header>彪彪乐</template>
-            <img style="width: 200px;" src="./../assets/彪彪乐.png">
+            <img style="width: 200px;" src="./../assets/彪彪乐.png" width="200" height="132" loading="lazy" decoding="async">
             <template #footer><el-button @click="dialogInfo.name='彪彪乐';dialogInfo.desc='主治上课过于彪';dialog=true" type="primary" link>查看详情</el-button></template>
         </el-card>
     </section>
@@ -30,8 +30,8 @@
         </template>
         
         <section class="flex content-between flex-md-col text-center-md">
-            <img style="width: 250px;" v-if="dialogInfo.name=='大脑灵'" src="./../assets/大脑灵.png">
-            <img style="width: 250px;" v-else src="./../assets/彪彪乐.png">
+            <img style="width: 250px;" v-if="dialogInfo.name=='大脑灵'" src="./../assets/大脑灵.png" width="250" height="165" loading="lazy" decoding="async">
+            <img style="width: 250px;" v-else src="./../assets/彪彪乐.png" width="250" height="165" loading="lazy" decoding="async">
             <div class="flex flex-7 flex-col text-left gap-2.5">
                 <span class="text-black text-4xl">{{ dialogInfo.name }}</span>
                 <div class="tooltip">{{ dialogInfo.desc }}</div>

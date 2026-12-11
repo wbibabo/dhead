@@ -9,7 +9,7 @@
             <div class="flex items-start text-3xl">Olds 旧闻</div>
             <div class="flex flex-col gap-2">
                 <div class="flex flex-row">
-                    <img style="height: 120px;" src="./../assets/大脑灵V2.png"/>
+                    <img style="height: 120px;" src="./../assets/大脑灵V2.png" width="181" height="120" fetchpriority="high" decoding="async"/>
                     <div class="flex flex-col flex-5 text-left">
                         <span class="text-3xl text-black">大脑灵V2准备发售</span>
                     </div>
