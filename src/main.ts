@@ -18,6 +18,7 @@ import {
   ElMenu,
   ElMenuItem,
   ElPageHeader,
+  ElTooltip,
 } from 'element-plus'
 
 import 'element-plus/es/components/alert/style/css'
@@ -34,6 +35,7 @@ import 'element-plus/es/components/main/style/css'
 import 'element-plus/es/components/menu/style/css'
 import 'element-plus/es/components/menu-item/style/css'
 import 'element-plus/es/components/page-header/style/css'
+import 'element-plus/es/components/tooltip/style/css'
 import 'element-plus/es/components/message/style/css'
 import 'element-plus/es/components/message-box/style/css'
 
@@ -56,6 +58,7 @@ const components = [
   ElMenu,
   ElMenuItem,
   ElPageHeader,
+  ElTooltip,
 ]
 
 components.forEach((component) => app.use(component))

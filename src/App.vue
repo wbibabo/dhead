@@ -8,7 +8,7 @@ onMounted(()=>{
   router.push('/home')
   ElMessageBox({
     title: '免责声明',
-    message: '此网站无真实药名或制药工厂。纯属娱乐，请勿当真！',
+    message: '此网站无真实药名或制药工厂，不能真正购买药品。纯属娱乐，请勿当真！',
     type: 'primary',
   })
 })
