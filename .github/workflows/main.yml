@@ -17,8 +17,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24' # 建议使用 LTS 版本，如 18 或 20
-          cache: 'npm'       # 启用 npm 依赖缓存，加速构建
+          node-version: '24'
       - name: Install dependencies
         run: npm install --package-lock-only && npm ci
 
