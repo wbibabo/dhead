@@ -1,10 +1,13 @@
 name: Vite Build and Deploy
+
+# 赋予写入内容的权限，以便推送到 gh-pages 分支
 permissions:
   contents: write
+
 on:
   push:
     branches:
-      - main
+      - main # 或者 master，根据你的默认分支名调整
 
 jobs:
   build-and-deploy:
@@ -17,22 +20,20 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
-      - name: fix package-lock.json
-        run: npm install --package-lock-only && npm ci
+          node-version: '20' # 推荐使用 LTS 版本，如 20 或 22
+          cache: 'npm'       # 启用 npm 缓存，加速依赖安装
 
       - name: Install dependencies
-        run: npm ci          # 在 CI 环境中推荐使用 npm ci 而非 npm install，更严格且更快
+        run: npm ci          # 严格根据 package-lock.json 安装，更快更可靠
 
       - name: Build project
         run: npm run build
-      - name: Copy build artifacts
-        run: cp -r dist/* ./
-      
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          # 如果使用的是 Vue/React 等 SPA 应用，可能需要以下配置以避免 404 错误
-          # keep_files: true
+          publish_dir: ./dist # 直接发布 vite 构建输出的 dist 目录
+          # 如果是 SPA 应用，建议添加以下配置以支持前端路由
+          # keep_files: true  # 可选：保留非覆盖文件，如 CNAME
+          # force_orphan: true # 可选：使 gh-pages 分支只包含最新构建，保持干净
