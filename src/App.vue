@@ -1,10 +1,16 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 import { useRouter } from 'vue-router';
+import { ElMessageBox } from 'element-plus';
 
 const router=useRouter()
 onMounted(()=>{
   router.push('/home')
+  ElMessageBox({
+    title: '免责声明',
+    message: '此网站无真实药名或制药工厂。纯属娱乐，请勿当真！',
+    type: 'primary',
+  })
 })
 </script>
 
