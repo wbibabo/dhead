@@ -1,6 +1,6 @@
 <template>
     <h2>商品列表</h2>
-    <section class="flex items-start justify-items-start gap-2.5 flex-wrap m-3.5">
+    <section class="flex items-start justify-items-start gap-2.5 flex-wrap m-3.5 item-center-md">
         <el-card>
             <template #header>大脑灵</template>
             <img style="width: 200px;" src="./../assets/大脑灵.png">
@@ -29,7 +29,7 @@
             </el-page-header>
         </template>
         
-        <section class="flex content-between">
+        <section class="flex content-between flex-md-col text-center-md">
             <img style="width: 250px;" v-if="dialogInfo.name=='大脑灵'" src="./../assets/大脑灵.png">
             <img style="width: 250px;" v-else src="./../assets/彪彪乐.png">
             <div class="flex flex-7 flex-col text-left gap-2.5">
@@ -57,3 +57,16 @@ const dialogInfo = reactive({
 const dialog=ref(false)
 const num=ref(1)
 </script>
+<style>
+@media (max-width: 768px) {
+    .flex-md-col {
+        flex-direction: column;
+    }.text-center-md {
+        text-align: center;
+        align-items: center;
+        gap: 25px;
+    }.item-center-md {
+        justify-content: center;
+    }
+}
+</style>
