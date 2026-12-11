@@ -1,0 +1,29 @@
+<template>
+    <div class="flex flex-col gap-5">
+        <section class="bg-black flex justify-center items-center text-white flex-col h-59">
+            <span class="text-5xl">XX制药</span>
+            <div class="tooltip text-gray-400">用脚做好药</div>
+            <el-button type="primary" style="margin-top: 20px;" @click="handleOnBuy">立即腚购</el-button>
+        </section>
+        <section class="flex flex-col gap-5 bg-blue-300 p-5">
+            <div class="flex items-start text-3xl">Olds 旧闻</div>
+            <div class="flex flex-col gap-2">
+                <div class="flex flex-row">
+                    <img style="height: 120px;" src="./../assets/大脑灵V2.png"/>
+                    <div class="flex flex-col flex-5 text-left">
+                        <span class="text-3xl text-black">大脑灵V2准备发售</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</template>
+<script lang="ts" setup>
+import { useRouter } from 'vue-router';
+
+const router = useRouter()
+
+const handleOnBuy = () => {
+    router.push('/buy')
+}
+</script>
