@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: '24' # 建议使用 LTS 版本，如 18 或 20
           cache: 'npm'       # 启用 npm 依赖缓存，加速构建
+      - name: Install dependencies
+        run: npm install --package-lock-only && npm ci
 
       - name: Install dependencies
         run: npm ci          # 在 CI 环境中推荐使用 npm ci 而非 npm install，更严格且更快
